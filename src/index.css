@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Scholarfy Design System
+ * Palette: Dark Navy #0A192F · Neon Cyan #64FFDA · Gold #FCA311 · Off-white #F8F9FA · Ink #1B1B1B
+ * All colors HSL.
+ */
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;          /* #F8F9FA */
+    --foreground: 0 0% 11%;             /* #1B1B1B */
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 11%;
+
+    --primary: 213 65% 11%;             /* #0A192F navy */
+    --primary-foreground: 210 20% 98%;
+    --primary-glow: 213 60% 22%;
+
+    --secondary: 168 100% 70%;          /* #64FFDA cyan */
+    --secondary-foreground: 213 65% 11%;
+
+    --accent: 36 97% 53%;               /* #FCA311 gold */
+    --accent-foreground: 213 65% 11%;
+
+    --muted: 210 20% 94%;
+    --muted-foreground: 213 15% 35%;
+
+    --destructive: 0 75% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 213 15% 88%;
+    --input: 213 15% 88%;
+    --ring: 168 100% 45%;
+
+    --radius: 0.875rem;
+
+    /* Gradients */
+    --gradient-hero: radial-gradient(ellipse at top, hsl(213 65% 18%) 0%, hsl(213 65% 8%) 60%, hsl(213 65% 5%) 100%);
+    --gradient-cyan: linear-gradient(135deg, hsl(168 100% 70%) 0%, hsl(180 100% 60%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(36 97% 53%) 0%, hsl(28 95% 48%) 100%);
+    --gradient-navy: linear-gradient(180deg, hsl(213 65% 11%) 0%, hsl(213 60% 16%) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 2px 12px -2px hsl(213 65% 11% / 0.08);
+    --shadow-elevated: 0 20px 50px -20px hsl(213 65% 11% / 0.25);
+    --shadow-glow: 0 0 40px hsl(168 100% 70% / 0.35);
+    --shadow-gold: 0 10px 40px -10px hsl(36 97% 53% / 0.45);
+
+    /* Motion */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+    --sidebar-background: 213 65% 11%;
+    --sidebar-foreground: 210 20% 95%;
+    --sidebar-primary: 168 100% 70%;
+    --sidebar-primary-foreground: 213 65% 11%;
+    --sidebar-accent: 213 50% 18%;
+    --sidebar-accent-foreground: 210 20% 95%;
+    --sidebar-border: 213 40% 22%;
+    --sidebar-ring: 168 100% 70%;
+  }
+
+  .dark {
+    --background: 213 65% 8%;
+    --foreground: 210 20% 95%;
+    --card: 213 60% 12%;
+    --card-foreground: 210 20% 95%;
+    --popover: 213 60% 12%;
+    --popover-foreground: 210 20% 95%;
+    --primary: 168 100% 70%;
+    --primary-foreground: 213 65% 11%;
+    --secondary: 168 100% 70%;
+    --secondary-foreground: 213 65% 11%;
+    --accent: 36 97% 53%;
+    --accent-foreground: 213 65% 11%;
+    --muted: 213 40% 16%;
+    --muted-foreground: 210 20% 70%;
+    --border: 213 40% 22%;
+    --input: 213 40% 22%;
+    --ring: 168 100% 70%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  h1, h2, h3, h4, h5 {
+    font-family: 'Fraunces', Georgia, serif;
+    letter-spacing: -0.02em;
+    @apply text-primary;
+  }
+  ::selection { @apply bg-secondary text-primary; }
+}
+
+@layer utilities {
+  .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12; }
+  .text-balance { text-wrap: balance; }
+  .bg-hero { background: var(--gradient-hero); }
+  .bg-navy-grad { background: var(--gradient-navy); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-elevated { box-shadow: var(--shadow-elevated); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .shadow-gold { box-shadow: var(--shadow-gold); }
+  .transition-smooth { transition: var(--transition-smooth); }
+
+  .grain::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 1px 1px, hsl(0 0% 100% / 0.04) 1px, transparent 0);
+    background-size: 24px 24px;
+    pointer-events: none;
+  }
+
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  .animate-float { animation: float-slow 6s ease-in-out infinite; }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-up { animation: fade-up 0.7s var(--ease-out-expo) both; }
+}
